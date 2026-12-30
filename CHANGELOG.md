@@ -8,6 +8,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
-- Governance baseline on `test`: CI in the pinned Node 26 LTS image, Dependabot (weekly, into `preview`) with
-  auto-merge, CodeQL / gitleaks / Semgrep / Trivy scanning, content-integrity check, and community health files
-  (2026-12-30).
+- Governance baseline on `test`: CI in the pinned Node 26 LTS image, Dependabot (weekly, into `preview`) with a
+  gated auto-merge of green patch/minor updates, CodeQL / gitleaks / Semgrep / Trivy scanning, content-integrity
+  check, and community health files (2026-12-30).

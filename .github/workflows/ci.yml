@@ -16,7 +16,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
-    name: test (node 26)
+    # Rename to "test (node 26)" once a real test script exists.
+    name: install (node 26, no tests yet)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:

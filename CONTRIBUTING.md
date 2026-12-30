@@ -2,7 +2,7 @@
 
 Thank you for helping. This repository follows one fixed branch flow; please read it before opening a PR.
 
-## Branch flow (enforced by the `branch-flow-guard` check)
+## Branch flow
 
 ```
 <type>/<issue>-<slug>  →  test  →  preview  →  main
