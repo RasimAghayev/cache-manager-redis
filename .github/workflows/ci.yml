@@ -1,0 +1,44 @@
+# CI: install dependencies and run the project's tests in the pinned official Node LTS image.
+# GR-12: node 26.15.1 (LTS "Lithium") verified 2026-12-30 at nodejs.org/dist/index.json; image pinned by digest.
+# GR-08: no `|| true`, no continue-on-error. The repo has no tests yet (scripts.test is the npm placeholder), so the test
+# step says so with a warning instead of reporting a fake pass; as soon as a real test script exists it runs it.
+name: ci
+on:
+  push:
+    branches: [test, preview, main]
+  pull_request:
+    branches: [test, preview, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    # Rename to "test (node 26)" once a real test script exists.
+    name: install (node 26, no tests yet)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install dependencies
+        # No package-lock.json is committed yet, so `npm ci` is not possible.
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - name: Verify dependency tree
+        run: npm ls --depth=0
+      - name: Run tests
+        run: |
+          set -eu
+          script=$(npm pkg get scripts.test)
+          case "$script" in
+            '{}'|*'no test specified'*)
+              echo "::warning title=No tests::This repository has no tests yet (scripts.test is missing or the npm placeholder). Nothing was tested."
+              exit 0
+              ;;
+          esac
+          npm test
